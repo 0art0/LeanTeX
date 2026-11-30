@@ -18,7 +18,7 @@ open Lean Elab Tactic ProofWidgets ProofWidgets.Jsx
 
 /-- Displays the markdown source in `md` in a widget when the cursor is placed at `stx`. -/
 def displayMarkdown (md : String) (stx : Syntax) : CoreM Unit := do
-  let html : Html := <MarkdownDisplay contents={md}/>
+  let html : ProofWidgets.Html := <MarkdownDisplay contents={md}/>
   Widget.savePanelWidgetInfo
     (hash HtmlDisplayPanel.javascript)
     (return json% { html: $(← Server.RpcEncodable.rpcEncode html) })
@@ -270,7 +270,7 @@ def LatexDisplay.popup (i : Server.WithRpcRef Elab.InfoWithCtx) :
 
 /-- Displays `props` with `LatexDisplay` when the cursor is placed at `stx`. -/
 def displayLatex (props : LatexDisplay.Props) (stx : Syntax) : CoreM Unit := do
-  let html : Html := .ofComponent LatexDisplay props #[]
+  let html : ProofWidgets.Html := .ofComponent LatexDisplay props #[]
   Widget.savePanelWidgetInfo
     (hash HtmlDisplayPanel.javascript)
     (return json% { html: $(← Server.RpcEncodable.rpcEncode html) })
